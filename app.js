@@ -2488,17 +2488,12 @@ const app = {
   },
 
   showLinuxSetup(err) {
-    const rules =
-      'ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f523", MODE="0660", TAG+="uaccess"\n' +
-      'ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5a5", MODE="0660", TAG+="uaccess"';
-    const cmd =
-      "sudo tee /etc/udev/rules.d/70-fantech-aria-ii-pro.rules << 'EOF'\n" +
-      rules +
-      "\nEOF\n" +
-      "sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw";
+    const r1 = 'ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f523", MODE="0660", TAG+="uaccess"';
+    const r2 = 'ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5a5", MODE="0660", TAG+="uaccess"';
+    const cmd = `printf '%s\\n' '${r1}' '${r2}' | sudo tee /etc/udev/rules.d/70-fantech-aria-ii-pro.rules >/dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw`;
     this.modal(
       `<header class="diag-head"><h3>${esc(T("One-time Linux setup"))}</h3></header>
-      <p>${esc(T("The browser could not open the receiver ({m}). Linux only lets the logged-in user open it after a udev rule is installed. Run this command in your terminal:", { m: err && err.message ? err.message : "?" }))}</p>
+      <p>${esc(T("The browser could not open the receiver ({m}). Linux only lets the logged-in user open it after a udev rule is installed. Run this command in your terminal (works in bash, zsh, and fish):", { m: err && err.message ? err.message : "?" }))}</p>
       <pre class="setup-cmd">${esc(cmd)}</pre>
       <p>${esc(T("Then unplug and re-plug the receiver and click Connect Device again."))}</p>
       <div class="setup-actions"><button type="button" class="setup-btn ghost" data-act="copy">${esc(T("Copy command"))}</button><button type="button" class="setup-btn" data-act="close">${esc(T("Close"))}</button></div>`,
