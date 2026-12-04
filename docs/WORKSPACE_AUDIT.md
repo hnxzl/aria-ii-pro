@@ -32,7 +32,7 @@ Sizes in bytes. Timestamps are the file mtimes shown by the linked shell. "Role"
 | `HANDOFF_REPORT.md` | 18,942 | Handoff describing the root SPA. Same superseded protocol model. |
 | `docs/protocol-analysis.md` | 17,524 | Root protocol report. Same superseded model; a supersession banner was added at its top (§8). |
 | `docs/linux-setup.md` | 15,524 | udev/hidraw guide for Arch. Still valid apart from calling `F523` "verified" and `F5A5` "candidate" (`F5A5` is now confirmed statically as the wired PID). |
-| `udev/99-fantech-aria-ii-pro.rules` | 624 | `uaccess` rules for `3554:f523` and `3554:f5a5`. |
+| `udev/70-fantech-aria-ii-pro.rules` | 624 | `uaccess` rules for `3554:f523` and `3554:f5a5`. |
 | `assets/` | — | `front.webp` and `mouse1.webp` are **byte-identical** (same SHA-256), so the old "mouse1.webp missing" note is obsolete. Also `button.webp`, `aria2banner-readable.webp`, `fantech-logo.webp`, `topography.svg`, `fav.ico`. |
 | `windows-capture/usb-captures/*.pcapng` | 10 files, 0.43–3.7 MB | First capture set (2026-10-23 06:41–07:04 local). |
 | `windows-capture/screenshots/*.png` | 8 | Official-app screenshots (button page, DPI/sensor page, Peak durations dropdown, Settings page, device cards 8K wireless/wired). |

@@ -64,13 +64,13 @@ For the Aria II Pro receiver (`3554:f523`), three hidraw nodes exist:
 
 ### 3. Installing the udev Rule
 
-The repository includes a ready-to-use udev rule at [`udev/99-fantech-aria-ii-pro.rules`](../udev/99-fantech-aria-ii-pro.rules).
+The repository includes a ready-to-use udev rule at [`udev/70-fantech-aria-ii-pro.rules`](../udev/70-fantech-aria-ii-pro.rules).
 
 #### Recommended Copy-Paste Installation
 Run the following transparent command in your terminal. This creates a dedicated rule file in `/etc/udev/rules.d/`:
 
 ```bash
-sudo tee /etc/udev/rules.d/99-fantech-aria-ii-pro.rules << 'EOF'
+sudo tee /etc/udev/rules.d/70-fantech-aria-ii-pro.rules << 'EOF'
 # Fantech Aria II Pro XD7v2P — WebHID Device Access Rules
 # Wireless 2.4 GHz StrikeSpeed Receiver (VID: 0x3554, PID: 0xf523 - Hardware Verified)
 ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f523", MODE="0660", TAG+="uaccess"
@@ -181,7 +181,7 @@ If you ever wish to remove the custom rule:
 
 ```bash
 # 1. Remove the rule file
-sudo rm /etc/udev/rules.d/99-fantech-aria-ii-pro.rules
+sudo rm /etc/udev/rules.d/70-fantech-aria-ii-pro.rules
 
 # 2. Reload udev rules and reset device tags
 sudo udevadm control --reload-rules
@@ -256,13 +256,13 @@ Untuk receiver Aria II Pro (`3554:f523`), terbentuk tiga node hidraw:
 
 ### 3. Memasang Aturan udev
 
-Repositori ini menyediakan berkas aturan udev siap pakai di [`udev/99-fantech-aria-ii-pro.rules`](../udev/99-fantech-aria-ii-pro.rules).
+Repositori ini menyediakan berkas aturan udev siap pakai di [`udev/70-fantech-aria-ii-pro.rules`](../udev/70-fantech-aria-ii-pro.rules).
 
 #### Pemasangan Salin-Tempel (Copy-Paste) yang Direkomendasikan
 Jalankan perintah berikut di terminal Anda. Perintah ini membuat berkas aturan baru di direktori `/etc/udev/rules.d/`:
 
 ```bash
-sudo tee /etc/udev/rules.d/99-fantech-aria-ii-pro.rules << 'EOF'
+sudo tee /etc/udev/rules.d/70-fantech-aria-ii-pro.rules << 'EOF'
 # Fantech Aria II Pro XD7v2P — WebHID Device Access Rules
 # Wireless 2.4 GHz StrikeSpeed Receiver (VID: 0x3554, PID: 0xf523 - Terverifikasi pada Hardware)
 ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f523", MODE="0660", TAG+="uaccess"
@@ -370,7 +370,7 @@ Jika Anda ingin mengembalikan konfigurasi sistem seperti semula:
 
 ```bash
 # 1. Hapus berkas aturan
-sudo rm /etc/udev/rules.d/99-fantech-aria-ii-pro.rules
+sudo rm /etc/udev/rules.d/70-fantech-aria-ii-pro.rules
 
 # 2. Muat ulang udev
 sudo udevadm control --reload-rules
